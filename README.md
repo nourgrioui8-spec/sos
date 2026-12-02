@@ -77,4 +77,4 @@ To scale this hackathon prototype into a nationwide campaign tool for SOS Villag
 ---
 
 ## 👥 Team
-Built with 💙 for **SOS Villages d'Enfants Tunisie** during the **SOS SUP'COM Hackathon** by **[Your Team Name]**.
+Built with 💙 for **SOS Villages d'Enfants Tunisie** during the **SOS SUP'COM Hackathon** by **nawarat**.
