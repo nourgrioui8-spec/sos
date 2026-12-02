@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merci pour votre Dinar — SOS Villages d'Enfants Tunisie</title>
+
+  <!-- Polices charte SOS (Cairo & Quicksand) + écriture enfant (Patrick Hand) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Patrick+Hand&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- OCR Tesseract.js pour lire le ticket dans le navigateur -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Bandeau obligatoire sur chaque page -->
+  <div class="disclaimer-bar">
+    Prototype Hackathon SOS SUP'COM — Site de remerciement non officiel (aucun don collecté ici)
+  </div>
+
+  <!-- En-tête horizontal SOS Cyan (#00AEEF) + texte Night Navy (#0E0868) -->
+  <header class="sos-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="logo-frame">
+          <img src="logo-sos.png" alt="SOS Villages d'Enfants Tunisie" height="40" />
+        </div>
+        <div class="brand-title">
+          <strong>Opération 1 Dinar</strong>
+          <span>Merci aux donateurs</span>
+        </div>
+      </div>
+
+      <!-- Indicateur des 3 pages -->
+      <nav class="stepper" aria-label="Étapes">
+        <div class="step-pill active" id="nav-step-1">
+          <span class="step-dot">1</span> Scanner
+        </div>
+        <div class="step-line"></div>
+        <div class="step-pill" id="nav-step-2">
+          <span class="step-dot">2</span> Merci
+        </div>
+        <div class="step-line"></div>
+        <div class="step-pill" id="nav-step-3">
+          <span class="step-dot">3</span> En route
+        </div>
+      </nav>
+
+      <span class="demo-badge">Données démo</span>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+
+    <!-- =========================================================
+         PAGE 1 : ACCUEIL HORIZONTAL & SCAN DU TICKET
+         ========================================================= -->
+    <section id="page-scan" class="page-view active">
+      <div class="horizontal-grid">
+
+        <!-- COLONNE GAUCHE : Progression collective + Opération 1 Dinar -->
+        <div class="col-left">
+          <div class="card hero-progress-card">
+            <div class="card-header-row">
+              <div>
+                <span class="eyebrow">OBJECTIF COLLECTIF (DÉMO)</span>
+                <h1>Ensemble, ouvrons la route de l'école</h1>
+              </div>
+              <div class="big-percent" id="homePercentText">42%</div>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" id="homeProgressBar" style="width: 42%;"></div>
+            </div>
+
+            <div class="progress-meta">
+              <span>Collecté : <strong id="homeCollectedText">420 DT</strong></span>
+              <span>Reste : <strong id="homeKmText">5,80 km</strong> avant l'école</span>
+              <span>Objectif : <strong>1 000 DT</strong></span>
+            </div>
+
+            <!-- 3 paliers débloqués par la progression collective -->
+            <div class="milestones-row">
+              <div class="milestone-chip unlocked" id="home-m-25">
+                <span class="m-emoji">🖊️</span>
+                <div>
+                  <strong>25% • Stylos</strong>
+                  <small>Débloqué</small>
+                </div>
+              </div>
+              <div class="milestone-chip" id="home-m-50">
+                <span class="m-emoji">📚</span>
+                <div>
+                  <strong>50% • Cahiers</strong>
+                  <small id="home-m-50-status">En cours</small>
+                </div>
+              </div>
+              <div class="milestone-chip" id="home-m-100">
+                <span class="m-emoji">🚌</span>
+                <div>
+                  <strong>100% • Bus scolaire</strong>
+                  <small id="home-m-100-status">Verrouillé</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explication horizontale de l'Opération 1 Dinar (F5) -->
+          <div class="card info-strip-card">
+            <h2>Comment fonctionne l'opération 1 Dinar ?</h2>
+            <div class="three-steps-horizontal">
+              <div class="mini-step">
+                <div class="mini-num">1</div>
+                <strong>À la caisse</strong>
+                <p>Ajoutez 1 DT ou plus chez les supermarchés partenaires.</p>
+              </div>
+              <div class="mini-step">
+                <div class="mini-num">2</div>
+                <strong>Sur votre ticket</strong>
+                <p>Le don apparaît sur la ligne <em>« Don volontaire SOS »</em>.</p>
+              </div>
+              <div class="mini-step">
+                <div class="mini-num">3</div>
+                <strong>Pour les enfants</strong>
+                <p>Finance des bus, stylos et livres contre l'abandon scolaire.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLONNE DROITE : Scanner le ticket (Action principale unique) -->
+        <div class="col-right">
+          <div class="card scanner-panel">
+            <div class="scanner-illustration">
+              <div class="receipt-icon-box">
+                <div class="scan-laser"></div>
+                <span>🧾</span>
+              </div>
+            </div>
+
+            <h2>Scannez votre ticket SOS</h2>
+            <p class="scanner-desc">
+              Photographiez la ligne <strong>« Don volontaire SOS »</strong>. Un enfant vous remerciera avec sa propre écriture et avancera d'un pas vers l'école.
+            </p>
+
+            <!-- Inputs cachés (caméra mobile + galerie/PC) -->
+<input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+<input type="file" id="galleryInput" accept="image/*" hidden />
+
+<div class="scan-actions">
+  <button type="button" class="btn-primary btn-large" id="cameraBtn">
+    📷 Prendre une photo
+  </button>
+  <button type="button" class="btn-outline btn-large" id="galleryBtn">
+    🖼️ Importer une image
+  </button>
+</div>
+
+<!-- Aperçu du ticket sélectionné -->
+<div class="preview-box hidden" id="previewBox">
+  <img id="previewImg" alt="Aperçu de votre ticket" />
+</div>
+
+<button type="button" class="btn-primary btn-large hidden" id="scanBtn">
+  🔍 Lire mon ticket
+</button>
+
+<!-- Barre de chargement OCR -->
+<div class="ocr-box hidden" id="ocrLoader">
+  <div class="spinner"></div>
+  <span id="ocrStatusText">Lecture de votre ticket...</span>
+</div>
+
+<p id="scanErrorMsg" class="scan-error hidden"></p>
+
+<!-- Texte brut lu par l'OCR (pratique pour vérifier pendant les tests) -->
+<details class="ocr-debug hidden" id="ocrDebug">
+  <summary>Texte lu (pour les tests)</summary>
+  <pre id="ocrOutput"></pre>
+</details>
+
+            <!-- Barème des fournitures -->
+            <div class="impact-legend">
+              <span>🖊️ 1 DT = 2 stylos</span>
+              <span>📓 5 DT = 1 pack cahiers</span>
+              <span>📘 10 DT = 1 livre</span>
+            </div>
+
+            <!-- Tickets démo pour test rapide devant le jury -->
+            <div class="demo-zone">
+              <span class="demo-title">Tester rapidement (tickets démo) :</span>
+              <div class="demo-btns">
+                <button type="button" class="btn-demo" data-amount="1">1 DT</button>
+                <button type="button" class="btn-demo" data-amount="5">5 DT</button>
+                <button type="button" class="btn-demo" data-amount="10">10 DT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2 : PAGE DÉDIÉE DE REMERCIEMENT (ÉCRITURE D'ENFANT)
+         ========================================================= -->
+    <section id="page-thanks" class="page-view">
+      <div class="floating-hearts-layer" id="floatingHearts"></div>
+
+      <div class="thanks-horizontal-grid">
+
+        <!-- Feuille de cahier tunisien animée -->
+        <div class="notebook-sheet">
+          <div class="notebook-holes">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="notebook-red-margin"></div>
+
+          <div class="notebook-body">
+            <div class="notebook-top">
+              <span class="amount-pill" id="thanksAmountBadge">Don détecté : 5 DT</span>
+              <!-- Heart Rose (#C82A45) uniquement pour l'émotion -->
+              <span class="heart-beat" aria-hidden="true">♥</span>
+            </div>
+
+            <div class="handwriting-area">
+              <p class="child-text" id="childTypedMessage"></p>
+              <span class="writing-pencil" id="writingPencil">✏️</span>
+            </div>
+
+            <div class="child-sign" id="childSignature">
+              — Un enfant de SOS Villages d'Enfants Tunisie
+            </div>
+            <span class="illustrative-note">Message illustratif • Prototype Hackathon</span>
+          </div>
+        </div>
+
+        <!-- Résumé de ce que le don vient de débloquer + bouton vers Page 3 -->
+        <div class="card thanks-side-card">
+          <span class="eyebrow">VOTRE IMPACT IMMÉDIAT</span>
+          <h2>Un grand merci du fond du cœur !</h2>
+          <p class="side-desc">
+            Votre geste au supermarché vient d'être transformé en fournitures scolaires prêtes à rejoindre le cartable.
+          </p>
+
+          <div class="reward-box">
+            <div class="reward-row">
+              <span class="reward-icon">🎒</span>
+              <div>
+                <small>Fournitures ajoutées au cartable</small>
+                <strong id="thanksSuppliesText">1 pack de cahiers</strong>
+              </div>
+            </div>
+            <div class="reward-row">
+              <span class="reward-icon">👣</span>
+              <div>
+                <small>Pas vers l'école</small>
+                <strong id="thanksMetersText">+50 mètres parcourus</strong>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary btn-large" id="goToJourneyBtn">
+            Voir l'élève avancer vers l'école →
+          </button>
+
+          <button type="button" class="btn-link" id="backFromThanksBtn">
+            ← Retour au scanner
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3 : L'ÉLÈVE AVANCE D'UN PAS + CARTABLE + KILOMÉTRAGE
+         ========================================================= -->
+    <section id="page-journey" class="page-view">
+      <div class="card journey-stage-card">
+
+        <!-- Bandeau supérieur horizontal : Kilométrage & Pourcentage -->
+        <div class="journey-top-bar">
+          <div>
+            <span class="eyebrow">EN ROUTE VERS L'ÉCOLE</span>
+            <h2 id="journeyHeadline">L'élève avance grâce à votre don !</h2>
+          </div>
+
+          <div class="journey-kpis">
+            <div class="kpi-box navy">
+              <small>Kilométrage restant</small>
+              <strong id="journeyKmText">5,80 km</strong>
+            </div>
+            <div class="kpi-box cyan">
+              <small>Progression collective</small>
+              <strong id="journeyPercentText">42%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grande scène panoramique horizontale animée -->
+        <div class="panorama-scene">
+          <!-- Soleil & Nuages animés -->
+          <div class="sky-sun"></div>
+          <div class="cloud cloud-1"></div>
+          <div class="cloud cloud-2"></div>
+
+          <!-- Collines de fond -->
+          <div class="hills-bg"></div>
+
+          <!-- Zone des fournitures qui volent dans le cartable -->
+          <div class="flying-items-layer" id="flyingItemsLayer"></div>
+
+          <!-- Arbres décoratifs -->
+          <div class="tree tree-1">🌳</div>
+          <div class="tree tree-2">🌲</div>
+          <div class="tree tree-3">🌳</div>
+
+          <!-- L'ÉLÈVE ANIMÉ AVEC SON CARTABLE SUR LE DOS -->
+          <div class="walker-wrapper" id="childWalker" style="left: 42%;">
+            <div class="walker-speech" id="walkerSpeech">Merci !</div>
+
+            <svg class="child-svg" width="76" height="92" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Élève qui marche avec son cartable">
+              <!-- Jambe arrière -->
+              <g class="leg-back">
+                <line x1="39" y1="60" x2="35" y2="82" stroke="#0E0868" stroke-width="6.5" stroke-linecap="round"/>
+                <rect x="31" y="80" width="11" height="5.5" rx="2.7" fill="#232323"/>
+              </g>
+
+              <!-- Jambe avant -->
+              <g class="leg-front">
+                <line x1="45" y1="60" x2="49" y2="82" stroke="#0077CC" stroke-width="6.5" stroke-linecap="round"/>
+                <rect x="45" y="80" width="11" height="5.5" rx="2.7" fill="#232323"/>
+              </g>
+
+              <!-- Cartable sur le dos (groupe animé quand un objet tombe dedans) -->
+              <g class="backpack-group" id="svgBackpack">
+                <rect x="16" y="34" width="18" height="25" rx="6" fill="#0E0868"/>
+                <rect x="18" y="42" width="13" height="10" rx="3" fill="#0077CC"/>
+                <path d="M22 34V30C22 28.5 28 28.5 28 30V34" stroke="#0E0868" stroke-width="3" stroke-linecap="round"/>
+              </g>
+
+              <!-- Buste / Pull SOS Cyan -->
+              <rect x="32" y="33" width="20" height="29" rx="8" fill="#00AEEF"/>
+              <!-- Bretelle du cartable -->
+              <path d="M35 34L38 56" stroke="#0E0868" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Bras qui balance -->
+              <g class="arm-front">
+                <line x1="44" y1="39" x2="54" y2="53" stroke="#0077CC" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="55" cy="54" r="3.5" fill="#F4C29F"/>
+              </g>
+
+              <!-- Tête -->
+              <circle cx="43" cy="20" r="12" fill="#F4C29F"/>
+              <!-- Cheveux -->
+              <path d="M31 19C31 11 55 11 55 19C54 14 49 10 43 10C37 10 32 14 31 19Z" fill="#232323"/>
+              <!-- Œil et sourire (de profil vers la droite) -->
+              <circle cx="49" cy="19" r="1.8" fill="#232323"/>
+              <path d="M47 24C49 26 52 25.5 53 24" stroke="#232323" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- L'ÉCOLE À L'ARRIVÉE (100%) -->
+          <div class="school-building">
+            <svg width="86" height="90" viewBox="0 0 90 94" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="École SOS">
+              <!-- Drapeau -->
+              <line x1="45" y1="4" x2="45" y2="18" stroke="#0E0868" stroke-width="2.5"/>
+              <polygon points="45,4 62,9 45,14" fill="#00AEEF"/>
+              <!-- Toit -->
+              <polygon points="45,14 6,40 84,40" fill="#0E0868"/>
+              <!-- Murs -->
+              <rect x="14" y="40" width="62" height="48" rx="3" fill="#FFFFFF" stroke="#0E0868" stroke-width="3"/>
+              <!-- Porte -->
+              <rect x="37" y="60" width="16" height="28" rx="2" fill="#00AEEF"/>
+              <!-- Fenêtres -->
+              <rect x="20" y="48" width="11" height="11" rx="2" fill="#0077CC"/>
+              <rect x="59" y="48" width="11" height="11" rx="2" fill="#0077CC"/>
+              <!-- Horloge -->
+              <circle cx="45" cy="30" r="5" fill="#FFFFFF" stroke="#00AEEF" stroke-width="2"/>
+            </svg>
+            <span class="school-label">ÉCOLE</span>
+          </div>
+
+          <!-- Route asphaltée -->
+          <div class="road-surface">
+            <div class="road-lines"></div>
+          </div>
+        </div>
+
+        <!-- Barre de progression synchronisée -->
+        <div class="journey-progress-section">
+          <div class="progress-track thick">
+            <div class="progress-fill" id="journeyProgressBar" style="width: 42%;"></div>
+          </div>
+          <div class="progress-meta">
+            <span>Total collectif : <strong id="journeyCollectedText">420 DT</strong> (données démo)</span>
+            <span>Objectif bus scolaire : <strong>1 000 DT</strong></span>
+          </div>
+        </div>
+
+        <!-- Pied de scène horizontal : Contenu du cartable + Paliers + Action -->
+        <div class="journey-bottom-grid">
+
+          <!-- Contenu du cartable -->
+          <div class="sub-panel">
+            <h3>🎒 Contenu du cartable</h3>
+            <div class="backpack-counters">
+              <div class="bp-stat">
+                <span class="bp-icon">🖊️</span>
+                <strong id="bpPens">0</strong>
+                <small>Stylos</small>
+              </div>
+              <div class="bp-stat">
+                <span class="bp-icon">📓</span>
+                <strong id="bpNotebooks">0</strong>
+                <small>Cahiers</small>
+              </div>
+              <div class="bp-stat">
+                <span class="bp-icon">📘</span>
+                <strong id="bpBooks">0</strong>
+                <small>Livres</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paliers débloqués -->
+          <div class="sub-panel">
+            <h3>🏆 Paliers collectifs</h3>
+            <div class="milestones-compact">
+              <span class="m-pill unlocked" id="j-m-25">🖊️ 25% Stylos</span>
+              <span class="m-pill" id="j-m-50">📚 50% Cahiers</span>
+              <span class="m-pill" id="j-m-100">🚌 100% Bus</span>
+            </div>
+          </div>
+
+          <!-- Action : Scanner un autre ticket -->
+          <div class="sub-panel action-panel">
+            <p id="journeyCongratsMsg">Chaque dinar rapproche un enfant de sa classe.</p>
+            <button type="button" class="btn-primary" id="scanAnotherBtn">
+              📷 Scanner un autre ticket
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sos-footer">
+    Ce site remercie les donateurs de SOS Villages d'Enfants Tunisie et ne collecte aucun paiement.
+    Infos issues de <a href="https://www.sosve.tn" target="_blank" rel="noopener">sosve.tn</a> • Prototype Hackathon SUP'COM.
+  </footer>
+<!-- =========================================================
+       CHATBOT FLOTTANT : ASSISTANT SOS VILLAGES D'ENFANTS
+       ========================================================= -->
+  <div class="sos-chat-widget">
+    <!-- Fenêtre de discussion (masquée au départ) -->
+    <div class="chat-window hidden" id="sosChatWindow" role="dialog" aria-label="Assistant SOS Tunisie">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <span class="chat-avatar">🏠</span>
+          <div>
+            <strong>Assistant SOS Tunisie</strong>
+            <small>Posez vos questions sur l'association</small>
+          </div>
+        </div>
+        <button type="button" class="chat-close-btn" id="closeChatBtn" aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg bot">
+          Bonjour ! 👋 Je suis l'assistant du prototype <strong>SOS Villages d'Enfants Tunisie</strong>. Que souhaitez-vous savoir ?
+        </div>
+      </div>
+
+      <!-- Questions rapides en 1 clic pour le jury -->
+      <div class="chat-suggestions" id="chatSuggestions">
+        <button type="button" class="chat-chip" data-q="C'est quoi SOS Villages d'Enfants ?">Mission SOS</button>
+        <button type="button" class="chat-chip" data-q="Où sont les villages en Tunisie ?">Les 4 villages</button>
+        <button type="button" class="chat-chip" data-q="Comment marche l'opération 1 Dinar ?">Opération 1 Dinar</button>
+        <button type="button" class="chat-chip" data-q="Comment faire un vrai don ?">Faire un don</button>
+      </div>
+
+      <form class="chat-input-form" id="chatForm">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Écrivez votre question..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="chat-send-btn" aria-label="Envoyer">➤</button>
+      </form>
+    </div>
+
+    <!-- Bouton bulle flottant -->
+    <button type="button" class="chat-toggle-btn" id="toggleChatBtn">
+      <span class="chat-toggle-icon">💬</span>
+      <span>En savoir plus sur SOS</span>
+    </button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
